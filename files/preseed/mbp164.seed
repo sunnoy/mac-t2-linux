@@ -9,3 +9,6 @@
 #ubiquity ubiquity/keep-installed string icedtea6-plugin openoffice.org
 
 d-i debian-installer/add-kernel-opts string pm_async=off intel_iommu=on iommu=pt nomodeset
+
+# 安装完成后(重启前)自动跑: 目标系统改无图形 + 修 A1990 硬盘引导(否则卡 Apple logo)
+ubiquity ubiquity/success_command string bash /cdrom/preseed/post-install-t2.sh

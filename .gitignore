@@ -1,3 +1,9 @@
 output
 /.idea
 .DS_Store
+
+# 构建产物 / 大文件(进 release 不进 git)
+*.iso
+*.iso.[0-9][0-9]
+# 预取的 T2 内核 .deb(image 112MB 超 GitHub 100MB 上限; 见 files/t2-kernel/README.md)
+files/t2-kernel/*.deb

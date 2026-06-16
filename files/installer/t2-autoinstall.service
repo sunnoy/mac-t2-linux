@@ -1,0 +1,19 @@
+[Unit]
+Description=T2 fully-automated installer (casper live, autoinstall mode only)
+# 只在内核 cmdline 含 'autoinstall' 时运行(auto-install 菜单项带它; rescue 项和装好的系统都不带)
+ConditionKernelCommandLine=autoinstall
+After=multi-user.target
+Wants=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/auto-install.sh
+# 输出到内置屏 tty1, 让现场能看到进度/倒计时
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/tty1
+TimeoutStartSec=0
+
+[Install]
+WantedBy=multi-user.target

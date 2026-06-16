@@ -21,6 +21,8 @@ mkdir -p "${ROOT_PATH}/output"
 
 echo >&2 "===]> Info: Build dependencies... "
 export DEBIAN_FRONTEND=noninteractive
+# 使用国内镜像源(清华TUNA)加速容器内 apt
+sed -i 's|http://archive.ubuntu.com/ubuntu/|http://mirrors.tuna.tsinghua.edu.cn/ubuntu/|g; s|http://security.ubuntu.com/ubuntu/|http://mirrors.tuna.tsinghua.edu.cn/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true
 apt-get update
 apt-get install -y -qq -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" \
   binutils \

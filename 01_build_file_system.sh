@@ -7,7 +7,7 @@ debootstrap \
   --variant=minbase \
   noble \
   "${CHROOT_PATH}" \
-  http://archive.ubuntu.com/ubuntu/
+  http://mirrors.tuna.tsinghua.edu.cn/ubuntu/
 
 echo >&2 "===]> Info: Creating chroot environment... "
 mount --bind /dev "${CHROOT_PATH}/dev"
